@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --ink:#14213d; --muted:#4a5878; --line:#cfd8e4;
+  --accent:#2f5bea; --accent-ink:#ffffff; --mint:#bfe8d9;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1626;--surface:#172138;--ink:#e8edf7;--muted:#a3b0cc;--line:#2a3856;--accent:#7b9cff;--accent-ink:#0f1626;--mint:#1f4d43}
+}
+:root[data-theme="dark"]{--bg:#0f1626;--surface:#172138;--ink:#e8edf7;--muted:#a3b0cc;--line:#2a3856;--accent:#7b9cff;--accent-ink:#0f1626;--mint:#1f4d43}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.1875rem;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:8px 14px;border-radius:999px;font-family:var(--display);font-weight:500;font-size:.98rem;text-decoration:none;color:var(--muted);white-space:nowrap}
+nav ul a:hover,nav ul a.active{background:var(--surface);color:var(--ink)}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:36px}
+h3{font-size:1.25rem;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+/* Home */
+#home{padding:88px 0 104px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3.2rem,10vw,7rem);font-weight:800;letter-spacing:-.045em;line-height:.92}
+.hero .role{font-family:var(--display);font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:500;color:var(--muted);margin:24px 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-family:var(--display);font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.portrait{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;background:var(--mint);display:grid;place-items:center;border:2px solid var(--ink)}
+.portrait span{font-family:var(--display);font-weight:800;font-size:5rem;color:var(--ink)}
+/* About */
+.about{display:grid;grid-template-columns:2fr 1fr;gap:56px}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;align-self:start}
+.facts dt{font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--muted)}
+.facts dd{margin:0 0 14px;font-size:1.1rem}
+.facts dd:last-child{margin-bottom:0}
+/* Skills */
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+.skill{margin-bottom:20px}
+.skill .row{display:flex;justify-content:space-between;font-family:var(--display);font-weight:500;margin-bottom:6px}
+.skill .row span:last-child{color:var(--muted)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.skill-groups h3{margin-bottom:20px}
+/* Education */
+.timeline{list-style:none;margin:0;padding:0 0 0 28px;border-left:3px solid var(--accent)}
+.timeline li{position:relative;padding:0 0 40px 20px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-39px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .when{font-family:var(--display);font-weight:700;color:var(--accent);font-size:.98rem;margin-bottom:4px}
+.timeline p{margin:6px 0 0;color:var(--muted)}
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+.links{list-style:none;padding:0;margin:0}
+.links li{padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:500}
+.links span{display:block;font-size:.9rem;color:var(--muted);font-weight:500}
+form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:18px}
+label{font-family:var(--display);font-weight:700;font-size:.95rem;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:1.05rem;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:140px;resize:vertical}
+.note{font-family:var(--display);font-weight:500;color:var(--muted);margin:0;min-height:1.5em}
+footer{padding:36px 0 48px;color:var(--muted);font-family:var(--display);font-size:.95rem}
+@media (max-width:760px){
+  .hero,.about,.contact{grid-template-columns:1fr;gap:36px}
+  .portrait{max-width:260px}
+  section{padding:72px 0}
+  nav{height:auto;padding:10px 0;flex-direction:column;align-items:flex-start;gap:6px}
+  nav ul{max-width:100%}
+}
+
+/* Portfolio editor */
+.editor-bar{position:fixed;right:18px;bottom:18px;z-index:1000;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px #0002;font-family:var(--display)}
+.editor-bar button,.editor-bar label{border:0;border-radius:9px;padding:10px 13px;background:var(--ink);color:var(--bg);font:700 .9rem var(--display);cursor:pointer}
+.editor-bar .save{background:var(--accent);color:var(--accent-ink)}
+.editor-bar .hint{font-size:.78rem;color:var(--muted);padding:0 5px;max-width:170px;line-height:1.25}
+body.editing [data-editable="true"]{outline:2px dashed var(--accent);outline-offset:4px;border-radius:4px;cursor:text}
+body.editing [data-editable="true"]:focus{outline:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.editor-bar input{display:none}
+@media(max-width:600px){.editor-bar{left:10px;right:10px;bottom:10px;justify-content:center}.editor-bar .hint{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#home">Your Name</a>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div class="wrap hero">
+    <div>
+      <h1>Hi, I’m Your Name.</h1>
+      <p class="role">Electronics technician and filmmaker</p>
+      <p>I assemble and repair electronics, and I tell stories through video. This page is my portfolio: who I am, what I can do, and how to reach me.</p>
+      <div class="btns">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="#skills">See my skills</a>
+      </div>
+    </div>
+    <div class="portrait" role="img" aria-label="Portrait placeholder"><span>YN</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="about">
+      <div>
+        <p>I’m a student who enjoys working with my hands and my camera. I learned to assemble and service electronic products, and I use the same patience to edit video and make films.</p>
+        <p>I like work that is neat, reliable, and well told. When I’m not fixing devices or cutting footage, I’m learning something new, helping classmates, or planning my next short film.</p>
+        <p>Replace this text with your own story: what you study, what you care about, and what you want to build next.</p>
+      </div>
+      <dl class="facts">
+        <dt>Based in</dt><dd>Cebu City, Philippines</dd>
+        <dt>Focus</dt><dd>Electronics servicing and film</dd>
+        <dt>Languages</dt><dd>English, Filipino</dd>
+        <dt>Status</dt><dd>Open to projects and internships</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skill-groups">
+      <div>
+        <h3>Electronic Products Assembly and Servicing</h3>
+        <p style="color:var(--muted)">Assembling, testing, and repairing electronic devices and circuits.</p>
+        <div class="skill"><div class="row"><span>Proficiency</span><span>Advanced</span></div><div class="bar"><i style="width:85%"></i></div></div>
+      </div>
+      <div>
+        <h3>Video Editing</h3>
+        <p style="color:var(--muted)">Cutting footage, pacing scenes, and polishing sound and color.</p>
+        <div class="skill"><div class="row"><span>Proficiency</span><span>Advanced</span></div><div class="bar"><i style="width:80%"></i></div></div>
+      </div>
+      <div>
+        <h3>Film Making</h3>
+        <p style="color:var(--muted)">Developing stories, directing shoots, and producing short films.</p>
+        <div class="skill"><div class="row"><span>Proficiency</span><span>Intermediate</span></div><div class="bar"><i style="width:70%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <ol class="timeline">
+      <li>
+        <div class="when">2024 to present</div>
+        <h3>Bachelor of Science in Your Course</h3>
+        <p>Your University, Cebu City. Coursework and hands-on training in electronics and media production.</p>
+      </li>
+      <li>
+        <div class="when">2022 to 2024</div>
+        <h3>Senior High School</h3>
+        <p>Your Senior High School. Strand or track goes here, plus any honors.</p>
+      </li>
+      <li>
+        <div class="when">2018 to 2022</div>
+        <h3>Junior High School</h3>
+        <p>Your Junior High School. Add awards, clubs, or projects you’re proud of.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:0">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="contact">
+      <div>
+        <p>Have a project, question, or opportunity? Send a message and I’ll reply as soon as I can.</p>
+        <ul class="links">
+          <li><span>Email</span>hello@example.com</li>
+          <li><span>Location</span>Cebu City, Philippines</li>
+          <li><span>GitHub</span>github.com/yourname</li>
+        </ul>
+      </div>
+      <form id="contact-form">
+        <label>Your name<input type="text" id="name" autocomplete="name" required></label>
+        <label>Your email<input type="email" id="email" autocomplete="email" required></label>
+        <label>Message<textarea id="msg" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+        <p class="note" id="status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Your Name. All rights reserved.</div>
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY='portfolio-editor-content-v1';
+  const originalContent={header:document.querySelector('header').innerHTML,main:document.querySelector('main').innerHTML,footer:document.querySelector('footer').innerHTML};
+  const selectors=['.logo','nav ul a','h1','h2','h3','p','.portrait span','.facts dt','.facts dd','.skill .row span','.timeline .when','.links li'];
+  function markEditable(){
+    document.querySelectorAll(selectors.join(',')).forEach(el=>{
+      if(el.closest('.editor-bar') || el.matches('button,input,textarea')) return;
+      el.dataset.editable='true';
+      el.setAttribute('contenteditable',document.body.classList.contains('editing')?'true':'false');
+      el.setAttribute('spellcheck','true');
+    });
+  }
+  function restoreSaved(){
+    try{
+      const saved=localStorage.getItem(STORAGE_KEY);
+      if(saved){const data=JSON.parse(saved);document.querySelector('header').innerHTML=data.header;document.querySelector('main').innerHTML=data.main;document.querySelector('footer').innerHTML=data.footer;}
+    }catch(e){console.warn('Could not restore saved portfolio.',e)}
+  }
+  restoreSaved();
+  const bar=document.createElement('div');bar.className='editor-bar';bar.innerHTML=`<span class="hint">Turn on editing, then click any outlined text to change it.</span><button type="button" id="edit-toggle">✏️ Edit</button><button type="button" class="save" id="save-page">Save</button><button type="button" id="download-page">Download</button><button type="button" id="reset-page">Reset</button><label for="portrait-upload">Photo</label><input id="portrait-upload" type="file" accept="image/*">`;
+  document.body.appendChild(bar);
+  function setEditing(on){document.body.classList.toggle('editing',on);document.querySelectorAll('[data-editable="true"]').forEach(el=>el.contentEditable=on?'true':'false');document.getElementById('edit-toggle').textContent=on?'✓ Done':'✏️ Edit';}
+  markEditable();
+  document.getElementById('edit-toggle').addEventListener('click',()=>setEditing(!document.body.classList.contains('editing')));
+  document.getElementById('save-page').addEventListener('click',()=>{
+    const data={header:document.querySelector('header').innerHTML,main:document.querySelector('main').innerHTML,footer:document.querySelector('footer').innerHTML};
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));alert('Your changes are saved in this browser. Use Download to save an updated HTML file.');}
+    catch(e){alert('The browser could not save these changes. Try Download instead.');}
+  });
+  document.getElementById('download-page').addEventListener('click',()=>{
+    const clone=document.documentElement.cloneNode(true);
+    clone.querySelector('.editor-bar')?.remove();
+    clone.querySelectorAll('[contenteditable],[data-editable]').forEach(el=>{el.removeAttribute('contenteditable');el.removeAttribute('data-editable');el.removeAttribute('spellcheck')});
+    clone.querySelector('body')?.classList.remove('editing');
+    const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='My-Portfolio.html';a.click();URL.revokeObjectURL(url);
+  });
+  document.getElementById('reset-page').addEventListener('click',()=>{
+    if(!confirm('Reset the portfolio to its original sample content? This removes saved edits in this browser.'))return;
+    localStorage.removeItem(STORAGE_KEY);document.querySelector('header').innerHTML=originalContent.header;document.querySelector('main').innerHTML=originalContent.main;document.querySelector('footer').innerHTML=originalContent.footer;markEditable();setEditing(false);location.reload();
+  });
+  document.getElementById('portrait-upload').addEventListener('change',e=>{
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();reader.onload=()=>{const portrait=document.querySelector('.portrait');portrait.style.backgroundImage=`url("${reader.result}")`;portrait.style.backgroundSize='cover';portrait.style.backgroundPosition='center';portrait.querySelector('span').style.display='none';};reader.readAsDataURL(file);
+  });
+  // Contact form: replace the sample address with your own email in the HTML before publishing.
+  const f=document.getElementById('contact-form'),status=document.getElementById('status');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    const n=document.getElementById('name').value.trim(),m=document.getElementById('msg').value.trim(),em=document.getElementById('email').value.trim();
+    const body=encodeURIComponent(m+'\n\nFrom: '+n+' ('+em+')');
+    status.textContent='Opening your email app to send the message.';
+    window.location.href='mailto:hello@example.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+body;
+  });
+  const links=document.querySelectorAll('nav ul a'),secs=[...document.querySelectorAll('main section')];
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(section=>io.observe(section));}
+})();
+</script>
+</body>
+</html>
